@@ -1,0 +1,10 @@
+# Build artifacts
+build/
+*.dSYM/
+*_bytecode.h
+Dockerfile.build
+
+# Binaries
+hello
+hello-*
+*.exe

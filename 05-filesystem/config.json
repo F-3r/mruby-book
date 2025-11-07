@@ -1,0 +1,21 @@
+{
+  "app": {
+    "name": "mruby-tool",
+    "version": "1.0.0",
+    "debug": true
+  },
+  "api": {
+    "endpoint": "https://api.example.com",
+    "timeout": 30,
+    "retries": 3
+  },
+  "logging": {
+    "level": "info",
+    "output": "stdout"
+  },
+  "features": {
+    "cache_enabled": true,
+    "max_connections": 10,
+    "supported_formats": ["json", "xml", "yaml"]
+  }
+}

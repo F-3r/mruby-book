@@ -1,0 +1,25 @@
+# Docker image for testing mruby binaries
+# Includes Wine for testing Windows executables on Linux
+#
+# Build with: docker build -f Dockerfile.test -t mruby-test .
+# Test Linux:  docker run --rm --platform linux/amd64 -v "$(pwd)/build:/app" mruby-test /app/hello-linux-x86_64
+# Test Windows: docker run --rm --platform linux/amd64 -v "$(pwd)/build:/app" mruby-test wine /app/hello-windows-x86_64.exe
+
+FROM --platform=linux/amd64 ubuntu:latest
+
+# Install Wine and file utilities
+RUN dpkg --add-architecture i386 && \
+    apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y \
+        wine \
+        wine32 \
+        wine64 \
+        file \
+    && rm -rf /var/lib/apt/lists/*
+
+# Verify Wine installation
+RUN wine --version
+
+WORKDIR /app
+
+CMD ["/bin/bash"]
